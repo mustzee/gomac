@@ -10,6 +10,7 @@ import (
 type Config struct {
 	ClaudeAPIKey      string `json:"claude_api_key"`
 	OpenAIAPIKey      string `json:"openai_api_key"`
+	GeminiAPIKey      string `json:"gemini_api_key"`
 	DefaultAIProvider string `json:"default_ai_provider"`
 }
 

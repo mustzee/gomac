@@ -48,6 +48,13 @@ var initConfigCmd = &cobra.Command{
 			cfg.OpenAIAPIKey = openaiKey
 		}
 
+		fmt.Print("Enter Gemini API Key (or press Enter to skip): ")
+		var geminiKey string
+		fmt.Scanln(&geminiKey)
+		if geminiKey != "" {
+			cfg.GeminiAPIKey = geminiKey
+		}
+
 		// Save config
 		if err := cfg.Save(); err != nil {
 			return fmt.Errorf("failed to save config: %w", err)
@@ -74,6 +81,7 @@ var showConfigCmd = &cobra.Command{
 		fmt.Printf("Config Path: %s\n", cfg.GetConfigPath())
 		fmt.Printf("Claude API Key: %s\n", maskKey(cfg.ClaudeAPIKey))
 		fmt.Printf("OpenAI API Key: %s\n", maskKey(cfg.OpenAIAPIKey))
+		fmt.Printf("Gemini API Key: %s\n", maskKey(cfg.GeminiAPIKey))
 		fmt.Printf("Default AI Provider: %s\n", cfg.DefaultAIProvider)
 
 		return nil
@@ -97,6 +105,8 @@ var setConfigCmd = &cobra.Command{
 			cfg.ClaudeAPIKey = value
 		case "openai-api-key":
 			cfg.OpenAIAPIKey = value
+		case "gemini-api-key":
+			cfg.GeminiAPIKey = value
 		case "default-ai-provider":
 			cfg.DefaultAIProvider = value
 		default:

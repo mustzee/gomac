@@ -7,6 +7,7 @@ import (
 
 	"github.com/mustzee/gomac/internal/ai"
 	"github.com/mustzee/gomac/internal/google"
+	"github.com/mustzee/gomac/internal/macos"
 )
 
 type Runner struct {
@@ -22,6 +23,7 @@ func NewRunner(aiProvider string) *Runner {
 // DailyBriefing generates a comprehensive daily briefing
 func (r *Runner) DailyBriefing() (string, error) {
 	var briefing strings.Builder
+	var eventCount, emailCount int
 
 	briefing.WriteString(fmt.Sprintf("Daily Briefing for %s\n", time.Now().Format("Monday, January 2, 2006")))
 	briefing.WriteString("=" + strings.Repeat("=", 50) + "\n\n")
@@ -35,6 +37,7 @@ func (r *Runner) DailyBriefing() (string, error) {
 		if err != nil {
 			briefing.WriteString(fmt.Sprintf("⚠ Could not fetch events: %v\n\n", err))
 		} else {
+			eventCount = len(events)
 			briefing.WriteString("📅 Today's Schedule:\n")
 			if len(events) == 0 {
 				briefing.WriteString("  No events scheduled\n")
@@ -68,6 +71,7 @@ func (r *Runner) DailyBriefing() (string, error) {
 		if err != nil {
 			briefing.WriteString(fmt.Sprintf("⚠ Could not fetch emails: %v\n\n", err))
 		} else {
+			emailCount = len(messages)
 			briefing.WriteString("📧 Unread Emails:\n")
 			if len(messages) == 0 {
 				briefing.WriteString("  No unread messages\n")
@@ -79,6 +83,9 @@ func (r *Runner) DailyBriefing() (string, error) {
 			briefing.WriteString("\n")
 		}
 	}
+
+	// Send macOS notification
+	macos.SendDailyBriefing(eventCount, emailCount)
 
 	return briefing.String(), nil
 }

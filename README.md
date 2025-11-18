@@ -7,7 +7,7 @@ GoMac은 Mac M2 실리콘에서 최고의 성능을 발휘하도록 설계된 �
 ## ✨ 주요 기능
 
 ### 🤖 AI 통합
-- **Claude & OpenAI 지원**: 최신 AI 모델을 활용한 자동화
+- **Claude, OpenAI, Gemini Pro 지원**: 최신 AI 모델을 활용한 자동화
 - **스마트 요약**: 문서, 이메일 자동 요약
 - **이메일 어시스턴트**: AI 기반 이메일 작성 및 답장
 - **일정 분석**: AI가 분석한 일정 최적화 제안
@@ -27,6 +27,9 @@ GoMac은 Mac M2 실리콘에서 최고의 성능을 발휘하도록 설계된 �
 - ARM64 네이티브 빌드
 - 최적화된 메모리 사용
 - macOS 시스템 통합 (LaunchAgent, Notifications)
+- **메뉴바 위젯**: 노치 근처 메뉴바에 GoMac 통합
+- **네이티브 알림**: 화면 우측 상단 배너 알림
+- **다이얼로그**: macOS 네이티브 다이얼로그 지원
 
 ## 📦 설치
 
@@ -154,7 +157,7 @@ gomac ai email-assist --action reply \
 ### 자동화 워크플로우
 
 ```bash
-# 일일 브리핑
+# 일일 브리핑 (macOS 알림 포함)
 gomac auto daily-briefing
 
 # 이메일 다이제스트 (지난 24시간)
@@ -167,13 +170,38 @@ gomac auto smart-schedule --task "보고서 작성" --duration 120
 gomac auto process-docs --query "2024 분기"
 ```
 
+### macOS 통합 기능
+
+```bash
+# 알림 보내기
+gomac macos notify --title "작업 완료" --message "보고서가 완성되었습니다!"
+
+# 배너 알림 (노치 근처 우측 상단)
+gomac macos banner --title "GoMac" --message "일일 브리핑 준비 완료"
+
+# 다이얼로그 표시
+gomac macos dialog --title "확인" --message "계속하시겠습니까?" --type confirm
+
+# 입력 다이얼로그
+gomac macos dialog --title "입력" --message "작업 이름을 입력하세요" --type input
+
+# 메뉴바 플러그인 생성
+gomac macos menubar-plugin
+```
+
 ## 🤖 자동화 스크립트
 
 ### LaunchAgent로 매일 자동 실행
 
 ```bash
-# LaunchAgent 설치 (매일 오전 8시 실행)
+# LaunchAgent 설치 (매일 오전 8시 자동 실행)
 ./scripts/install-launchd.sh
+
+# 메뉴바 위젯 설치 (SwiftBar/BitBar 필요)
+./scripts/install-menubar.sh
+
+# 알림 시스템 설정
+./scripts/setup-notifications.sh
 ```
 
 ### 수동 스크립트 실행
@@ -185,6 +213,33 @@ gomac auto process-docs --query "2024 분기"
 # 이메일 다이제스트
 ./scripts/email-digest.sh 24
 ```
+
+## 🎯 메뉴바 통합 (노치 근처 활용)
+
+GoMac은 **메뉴바 위젯**으로 맥 노치 바로 옆에 표시됩니다!
+
+### 설치 방법
+
+1. **SwiftBar 설치** (권장):
+```bash
+brew install swiftbar
+```
+
+2. **GoMac 메뉴바 플러그인 설치**:
+```bash
+./scripts/install-menubar.sh
+```
+
+3. 메뉴바에서 🚀 GoMac 아이콘 클릭!
+
+### 메뉴바 기능
+- 실시간 읽지 않은 이메일 수
+- 오늘 일정 개수
+- 원클릭 자동화 실행
+- AI 기능 바로 접근
+- Google 서비스 빠른 조회
+
+배너 알림은 **노치 바로 아래 우측 상단**에 표시되어 시선을 끕니다!
 
 ## 📊 사용 예제
 

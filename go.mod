@@ -4,6 +4,7 @@ go 1.22
 
 require (
 	github.com/anthropics/anthropic-sdk-go v0.2.0-alpha.4
+	github.com/google/generative-ai-go v0.15.0
 	github.com/sashabaranov/go-openai v1.24.1
 	github.com/spf13/cobra v1.8.0
 	golang.org/x/oauth2 v0.21.0

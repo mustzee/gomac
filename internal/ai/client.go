@@ -11,6 +11,7 @@ type Provider string
 const (
 	ProviderClaude Provider = "claude"
 	ProviderOpenAI Provider = "openai"
+	ProviderGemini Provider = "gemini"
 )
 
 type Client interface {
@@ -46,7 +47,13 @@ func NewClient(provider string) (Client, error) {
 		}
 		return NewOpenAIClient(cfg.OpenAIAPIKey)
 
+	case ProviderGemini:
+		if cfg.GeminiAPIKey == "" {
+			return nil, fmt.Errorf("Gemini API key not configured. Run 'gomac config set --key gemini-api-key --value YOUR_KEY'")
+		}
+		return NewGeminiClient(cfg.GeminiAPIKey)
+
 	default:
-		return nil, fmt.Errorf("unknown AI provider: %s (supported: claude, openai)", provider)
+		return nil, fmt.Errorf("unknown AI provider: %s (supported: claude, openai, gemini)", provider)
 	}
 }

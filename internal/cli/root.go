@@ -39,4 +39,5 @@ func init() {
 	rootCmd.AddCommand(aiCmd)
 	rootCmd.AddCommand(autoCmd)
 	rootCmd.AddCommand(configCmd)
+	rootCmd.AddCommand(macosCmd)
 }
